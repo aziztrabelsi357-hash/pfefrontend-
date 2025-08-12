@@ -1,0 +1,58 @@
+<img class="wave" src="wave.png" alt="wave image" />
+
+<div class="container">
+  <div class="img">
+    <img src="bg.svg" alt="background image" />
+  </div>
+  <div class="login-content">
+    <form (ngSubmit)="onSubmit()">
+      <img src="man.png" alt="avatar" />
+      <h2 class="title">Create Account</h2>
+
+      <div class="input-div one" [class.focus]="isFocused('email')">
+        <div class="i">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="div">
+          <h5>Email</h5>
+          <input
+            #emailInput
+            type="email"
+            class="input"
+            required
+            (focus)="onFocus('email')"
+            (blur)="onBlur('email', emailInput.value)"
+            [(ngModel)]="user.email"
+            name="email"
+          />
+        </div>
+      </div>
+
+      
+
+      <div class="input-div pass" [class.focus]="isFocused('password')">
+        <div class="i">
+          <i class="fas fa-lock"></i>
+        </div>
+        <div class="div">
+          <h5>Password</h5>
+          <input
+            #passwordInput
+            type="password"
+            class="input"
+            required
+            (focus)="onFocus('password')"
+            (blur)="onBlur('password', passwordInput.value)"
+            [(ngModel)]="user.password"
+            name="password"
+          />
+        </div>
+      </div>
+
+    
+
+      <a (click)="goToSignup()" style="cursor:pointer;">Dont have an account?</a>
+      <input type="submit" class="btn" value="Login" />
+    </form>
+  </div>
+</div>
